@@ -5,6 +5,7 @@ import * as React from "react";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
@@ -12,11 +13,14 @@ import {
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubItem,
-  SidebarRail
+  SidebarRail,
 } from "@/components/ui/sidebar";
-import { RowsIcon } from "@phosphor-icons/react";
+import Image from "next/image";
+import { RowsIcon, UserIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { SideBarLink } from "./nav-bar-link";
+
+import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
 interface SidebarItem {
   title: string;
   url: string;
@@ -100,6 +104,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarGroup>
       </SidebarContent>
       <SidebarRail />
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>
+              <Avatar>
+                <AvatarImage
+                  src="https://github.com/shadcn.png"
+                  alt="User"
+                />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
