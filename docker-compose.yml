@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: first-steps:latest
+    container_name: first-steps
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # When you add env vars, uncomment:
+    # env_file:
+    #   - .env.production
