@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
 import { HouseIcon } from "@phosphor-icons/react";
+import { useActiveLink } from "./use-active-link";
 
 const components: { title: string; href: string; description: string; icon?: React.ReactNode }[] = [
   {
@@ -37,6 +38,7 @@ const components: { title: string; href: string; description: string; icon?: Rea
 ];
 
 export function Navbar(props: { className?: string }) {
+  const { isActive } = useActiveLink();
   return (
     <NavigationMenu className={cn(props.className, "")}>
       <NavigationMenuList>
@@ -44,6 +46,7 @@ export function Navbar(props: { className?: string }) {
           <NavigationMenuItem key={component.title}>
             <NavigationMenuLink
               className={navigationMenuTriggerStyle()}
+              active={isActive(component.href)}
               render={<Link href={component.href}>{component.icon} {component.title}</Link>}
             />
           </NavigationMenuItem>
