@@ -5,5 +5,5 @@ export const metadata: Metadata = {
   description: "Contact page",
 };
 export default function Contact() {
-  return <div>Contact</div>;
+  return <span className="text-7xl">Contact</span>;
 }

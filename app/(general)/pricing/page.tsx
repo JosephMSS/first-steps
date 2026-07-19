@@ -5,5 +5,5 @@ export const metadata: Metadata = {
     description: "Pricing page",
   };
 export default function Pricing() {
-    return <div>Pricing</div>;
+    return <span className="text-7xl">Pricing</span>;
   }

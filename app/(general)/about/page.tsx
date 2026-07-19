@@ -4,5 +4,5 @@ export const metadata: Metadata = {
     description: "About page",
   };
 export default function About() {
-  return <div>About</div>;
+  return <span className="text-7xl">About</span>;
 }
